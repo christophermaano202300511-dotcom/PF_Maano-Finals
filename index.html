@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Task Manager</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+    </header>
+
+    <section class="controls-panel">
+      <form id="taskForm" class="task-form">
+        <div class="form-row">
+          <label for="taskInput">Task</label>
+          <input id="taskInput" type="text" placeholder="Add new task..." required />
+        </div>
+
+        <div class="form-row">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Student">Student</option>
+          </select>
+        </div>
+
+        <div class="form-row small-row">
+          <label for="prioritySelect">Priority</label>
+          <select id="prioritySelect">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-row small-row">
+          <label for="timerInput">Timer (min)</label>
+          <input id="timerInput" type="number" min="0" placeholder="0" />
+        </div>
+
+        <button class="primary-btn" type="submit">Add Task</button>
+      </form>
+
+      <div class="filter-panel">
+        <div class="filter-group">
+          <label for="filterCategory">Filter</label>
+          <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Student">Student</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Search tasks..." />
+        </div>
+
+        <button id="exportBtn" class="secondary-btn" type="button">Export JSON</button>
+      </div>
+    </section>
+
+    <section class="status-panel">
+      <div class="status-card">
+        <span>Total Tasks</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="status-card">
+        <span>Completed</span>
+        <strong id="completedCount">0</strong>
+      </div>
+      <div class="status-card">
+        <span>Pending</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+    </section>
+
+    <section class="notification" id="notification" aria-live="polite"></section>
+
+    <section class="task-list-section">
+      <h2>Tasks</h2>
+      <div id="loadingState" class="loading-overlay hidden">Loading categories...</div>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
